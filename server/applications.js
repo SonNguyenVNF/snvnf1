@@ -71,12 +71,14 @@ function downloadName(item) {
   return ['CV', part(item.name), part(item.jobTitle)].filter(Boolean).join(' - ') + item.ext;
 }
 
-function setRead(id, read) {
+// changes some fields of a stored application; does nothing if it was deleted meanwhile
+function update(id, changes) {
   const item = get(id);
-  if (!item || item.read === read) return;
-  item.read = read;
-  fs.writeFileSync(jsonPath(id), JSON.stringify(item, null, 2), 'utf8');
+  if (!item) return;
+  fs.writeFileSync(jsonPath(id), JSON.stringify(Object.assign(item, changes), null, 2), 'utf8');
 }
+
+const setRead = (id, read) => update(id, { read });
 
 function remove(id) {
   const item = get(id);
@@ -121,12 +123,17 @@ function register(app, getJob) {
       const ext = path.extname(fileNameOf(req.file.originalname)).toLowerCase();
       const magic = TYPES[ext];
       if (!magic || !req.file.buffer.subarray(0, magic.length).equals(magic)) return to('type');
+      let item;
       try {
-        save(Object.assign(fields, { jobSlug: job.slug, jobTitle: job.title }), req.file, ext);
+        item = save(Object.assign(fields, { jobSlug: job.slug, jobTitle: job.title }), req.file, ext);
       } catch (e) {
         console.error('[cv] save failed:', e && e.message);
         return to('fail');
       }
+      // email it to HR without making the candidate wait; the CV is already saved either way
+      require('./mailer').notifyApplication(item, cvPath(item), downloadName(item))
+        .then((r) => { if (r.status) update(item.id, { mail: r.status }); })
+        .catch((e) => console.error('[cv] mail failed:', e && e.message));
       to('ok');
     });
   });

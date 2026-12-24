@@ -13,7 +13,7 @@
   <div class="admin-nav"><a href="/admin">← Trang quản trị</a></div>
   <div class="admin-card">
     <h1>Hồ sơ ứng viên (CV)</h1>
-    <p style="color:var(--muted);font-size:13.5px;margin-bottom:20px">Ứng viên nộp CV tại trang chi tiết từng vị trí tuyển dụng. Chấm đỏ là hồ sơ chưa xem (bấm "Tải CV" sẽ tự đánh dấu đã xem). "Xoá" sẽ xoá luôn file CV, không khôi phục được.</p>
+    <p style="color:var(--muted);font-size:13.5px;margin-bottom:20px">Ứng viên nộp CV tại trang chi tiết từng vị trí tuyển dụng. Chấm đỏ là hồ sơ chưa xem (bấm "Tải CV" sẽ tự đánh dấu đã xem). "Xoá" sẽ xoá luôn file CV, không khôi phục được. Muốn mỗi CV gửi thêm về email, vào <a href="/admin/gui-email">cài đặt email</a>.</p>
 
     <% items.forEach(function(a) { %>
     <div class="msg-item<%= a.read ? '' : ' unread' %>">
@@ -21,6 +21,7 @@
       <div class="meta"><%= a.phone %> · <%= a.email %> · nộp lúc <%= new Date(a.createdAt).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) %></div>
       <% if (a.message) { %><div class="body"><%= a.message %></div><% } %>
       <div class="meta" style="margin-top:6px">File: <%= a.fileName %> (<%= Math.max(1, Math.round(a.size / 1024)) %> KB)</div>
+      <% if (a.mail) { %><div class="meta" style="margin-top:6px">✉ <%= a.mail %></div><% } %>
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
         <a class="admin-btn" href="/admin/ung-vien/<%= a.id %>/cv" download>Tải CV</a>
         <form method="POST" action="/admin/ung-vien/<%= a.id %>/read" style="margin:0"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="admin-btn admin-btn-ghost" type="submit"><%= a.read ? 'Đánh dấu chưa xem' : 'Đánh dấu đã xem' %></button></form>

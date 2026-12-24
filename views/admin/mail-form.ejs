@@ -13,18 +13,23 @@
   <div class="admin-nav"><a href="/admin">← Trang quản trị</a></div>
   <div class="admin-card">
     <h1>Nhận thông tin khách qua email</h1>
-    <p style="color:var(--muted);font-size:13.5px;margin-bottom:18px">Khi khách bấm "Gửi thông tin" ở chân trang hoặc trang dự án, website sẽ gửi ngay một email về hộp thư doanh nghiệp. Tin vẫn được lưu trong mục "Tin nhắn liên hệ" như trước.</p>
+    <p style="color:var(--muted);font-size:13.5px;margin-bottom:18px">Khi khách bấm "Gửi thông tin" ở chân trang hoặc trang dự án, website sẽ gửi ngay một email về hộp thư doanh nghiệp. Khi ứng viên nộp CV, email sẽ đính kèm luôn file CV. Tin và CV vẫn được lưu trong trang quản trị như trước.</p>
     <% if (notice) { %><div class="admin-error" style="background:<%= notice.ok ? '#E7F6EC' : '#FBE9E7' %>;color:<%= notice.ok ? '#14602F' : '#A12B1B' %>"><%= notice.message %></div><% } %>
     <% if (error) { %><div class="admin-error"><%= error %></div><% } %>
     <form method="POST" action="/admin/gui-email">
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <div class="admin-field">
-        <label><input type="checkbox" name="enabled" value="1" <%= cfg.enabled ? 'checked' : '' %> style="width:auto;margin-right:8px"> Bật gửi email khi có khách gửi thông tin</label>
+        <label><input type="checkbox" name="enabled" value="1" <%= cfg.enabled ? 'checked' : '' %> style="width:auto;margin-right:8px"> Bật gửi email khi có khách gửi thông tin hoặc ứng viên nộp CV</label>
       </div>
       <div class="admin-field">
         <label for="to">Email nhận thông tin khách (nhiều email thì cách nhau bằng dấu phẩy)</label>
         <input type="text" id="to" name="to" value="<%= cfg.to %>" placeholder="<%= defaultTo %>">
         <p class="hint">Để trống thì dùng email ở mục "Thông tin chân trang" (<%= defaultTo %>).</p>
+      </div>
+      <div class="admin-field">
+        <label for="cvTo">Email nhận CV ứng viên (ví dụ hộp thư của HR, nhiều email thì cách nhau bằng dấu phẩy)</label>
+        <input type="text" id="cvTo" name="cvTo" value="<%= cfg.cvTo %>">
+        <p class="hint">Để trống thì CV gửi về cùng email nhận thông tin khách ở ô trên.</p>
       </div>
       <h3 style="margin:22px 0 10px;padding-top:16px;border-top:1px solid #ECEAE3">Hộp thư dùng để gửi đi</h3>
       <p class="hint" style="margin-bottom:12px">Website cần đăng nhập một hộp thư để gửi thư thay mặt bạn. Nên dùng hộp thư riêng của doanh nghiệp (ví dụ <b>info@synetic.vn</b>), thông tin lấy ở nơi bạn quản lý email tên miền.</p>

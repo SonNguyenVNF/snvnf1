@@ -507,7 +507,8 @@ module.exports = function registerAdminExtra(adminRouter) {
       user: mailer.clean(req.body.user),
       pass: req.body.pass ? String(req.body.pass) : old.pass,
       fromName: mailer.clean(req.body.fromName, 80) || 'Website Synetic',
-      to: mailer.clean(req.body.to, 300) || sd.getFooter().email
+      to: mailer.clean(req.body.to, 300) || sd.getFooter().email,
+      cvTo: mailer.clean(req.body.cvTo, 300)
     };
     mailer.saveMail(cfg);
     if (req.body.action !== 'test') return res.redirect('/admin/gui-email?saved=1');
