@@ -405,7 +405,7 @@ adminRouter.post('/logout', (req, res) => {
 adminRouter.use(auth.requireAdmin);
 
 adminRouter.get('/', (req, res) => {
-  res.render('admin/dashboard', { unread: readJSON('contacts').items.filter((i) => !i.read).length });
+  res.render('admin/dashboard', { unread: readJSON('contacts').items.filter((i) => !i.read).length, newCv: require('./applications').unreadCount() });
 });
 
 adminRouter.get('/ticker', (req, res) => {

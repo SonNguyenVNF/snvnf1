@@ -532,6 +532,30 @@ module.exports = function registerAdminExtra(adminRouter) {
     res.redirect('/admin/tin-nhan');
   });
 
+  // ---------- Hồ sơ ứng viên (CV) ----------
+  const applications = require('./applications');
+  adminRouter.get('/ung-vien', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.render('admin/applications-list', { items: applications.list(), csrfToken: csrf(req) });
+  });
+  adminRouter.get('/ung-vien/:id/cv', (req, res) => {
+    const item = applications.get(req.params.id);
+    const file = applications.cvPath(item);
+    if (!file || !require('fs').existsSync(file)) return res.status(404).type('text/plain; charset=utf-8').send('Không tìm thấy file CV.');
+    applications.setRead(item.id, true);
+    res.set('Cache-Control', 'no-store');
+    res.download(file, applications.downloadName(item));
+  });
+  adminRouter.post('/ung-vien/:id/read', auth.verifyCsrf, (req, res) => {
+    const item = applications.get(req.params.id);
+    if (item) applications.setRead(item.id, !item.read);
+    res.redirect('/admin/ung-vien');
+  });
+  adminRouter.post('/ung-vien/:id/delete', auth.verifyCsrf, (req, res) => {
+    applications.remove(req.params.id);
+    res.redirect('/admin/ung-vien');
+  });
+
   // ---------- Chân trang ----------
   const footerKeys = ['companyName', 'address', 'phone', 'email', 'website', 'facebook', 'tiktok', 'messenger', 'zalo', 'copyright'];
   adminRouter.get('/lien-he', (req, res) => {

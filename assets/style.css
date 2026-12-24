@@ -1446,3 +1446,25 @@ body.modal-open{overflow:hidden}
   .eco-i p{font-size:13px;flex:none}
   .eco-i .btn{font-size:11px;padding:10px 22px}
 }
+
+/* ---- job application form (nộp CV) ---- */
+.apply-jump{margin:0 0 22px}
+.apply{margin-top:clamp(30px,4vw,52px);border:1.5px solid var(--gold);border-radius:12px;padding:clamp(18px,2.4vw,34px);scroll-margin-top:100px}
+.apply h2{color:var(--green);font-size:clamp(17px,1.6vw,24px);font-weight:700;text-transform:uppercase;line-height:1.35}
+.apply-intro{font-size:13px;color:#555;margin:6px 0 18px}
+.apply-msg{font-size:13.5px;font-weight:600;color:#a4261d;background:#fdeceb;border-radius:8px;padding:11px 14px;margin-bottom:16px}
+.apply-msg.ok{color:#05661f;background:#e6f6ea}
+.apply-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.apply-form .full{grid-column:1/-1}
+.apply-form input[type=text],.apply-form input[type=tel],.apply-form input[type=email],.apply-form textarea{width:100%;min-width:0;border:1px solid var(--gold);border-radius:24px;padding:11px 18px;font:inherit;font-size:14px;color:#333;background:#fff;outline:0}
+.apply-form textarea{min-height:100px;resize:vertical;border-radius:18px}
+.apply-form input:focus,.apply-form textarea:focus{box-shadow:0 0 0 3px rgba(2,160,43,.18)}
+.apply-file{border:1px dashed var(--gold);border-radius:12px;padding:14px 16px}
+.apply-file label{display:block;font-size:13px;font-weight:700;color:#333;margin-bottom:8px}
+.apply-file input{display:block;width:100%;font-size:13px}
+.apply-file small{display:block;font-size:11.5px;color:#777;margin-top:8px}
+.apply-ok{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#555;cursor:pointer;line-height:1.5}
+.apply-ok input{width:16px;height:16px;flex:none;accent-color:var(--green);margin-top:1px}
+.apply-form .apply-hp{position:absolute;left:-9999px;width:1px;height:1px}
+.apply-form .btn[disabled]{opacity:.6;cursor:wait}
+@media (max-width:560px){.apply-form{grid-template-columns:1fr}}

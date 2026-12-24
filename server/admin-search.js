@@ -7,7 +7,8 @@ const sd = require('./site-data');
 const SCREENS = [
   ['Tin nhắn khách gửi từ biểu mẫu', '/admin/tin-nhan', 'liên hệ khách hàng gửi thông tin'],
   ['Nhận thông tin khách qua email', '/admin/gui-email', 'mail smtp thư hộp thư doanh nghiệp'],
-  ['Slide đầu trang chủ', '/admin/hero', 'banner ảnh nền tiêu đề mô tả trang chủ'],
+  ['Hồ sơ ứng viên (tải CV)', '/admin/ung-vien', 'cv ứng tuyển nhân sự hr nộp hồ sơ tuyển dụng'],
+  ['Slide đầu trang chủ','/admin/hero', 'banner ảnh nền tiêu đề mô tả trang chủ'],
   ['Chữ trên trang chủ', '/admin/noi-dung-trang-chu', 'giới thiệu đối tác lời kêu gọi tầm nhìn'],
   ['Thành viên hệ sinh thái', '/admin/thanh-vien', 'công ty thành viên logo thêm xoá'],
   ['Về chúng tôi — thông điệp, lịch sử, tầm nhìn, CSR, giải thưởng', '/admin/ve-synetic', 'chủ tịch lịch sử trách nhiệm xã hội'],

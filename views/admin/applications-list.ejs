@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hồ sơ ứng viên — Quản trị Synetic Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="/assets/admin.css" rel="stylesheet">
+</head><body>
+<div class="admin-topbar">
+  <b>Synetic — Quản trị</b>
+  <form method="POST" action="/admin/logout" style="margin:0"><a href="#" onclick="this.closest('form').submit();return false" style="cursor:pointer">Đăng xuất</a></form>
+</div>
+<div class="admin-wrap">
+  <div class="admin-nav"><a href="/admin">← Trang quản trị</a></div>
+  <div class="admin-card">
+    <h1>Hồ sơ ứng viên (CV)</h1>
+    <p style="color:var(--muted);font-size:13.5px;margin-bottom:20px">Ứng viên nộp CV tại trang chi tiết từng vị trí tuyển dụng. Chấm đỏ là hồ sơ chưa xem (bấm "Tải CV" sẽ tự đánh dấu đã xem). "Xoá" sẽ xoá luôn file CV, không khôi phục được.</p>
+
+    <% items.forEach(function(a) { %>
+    <div class="msg-item<%= a.read ? '' : ' unread' %>">
+      <div class="who"><%= a.name %> — <%= a.jobTitle %></div>
+      <div class="meta"><%= a.phone %> · <%= a.email %> · nộp lúc <%= new Date(a.createdAt).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) %></div>
+      <% if (a.message) { %><div class="body"><%= a.message %></div><% } %>
+      <div class="meta" style="margin-top:6px">File: <%= a.fileName %> (<%= Math.max(1, Math.round(a.size / 1024)) %> KB)</div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="admin-btn" href="/admin/ung-vien/<%= a.id %>/cv" download>Tải CV</a>
+        <form method="POST" action="/admin/ung-vien/<%= a.id %>/read" style="margin:0"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="admin-btn admin-btn-ghost" type="submit"><%= a.read ? 'Đánh dấu chưa xem' : 'Đánh dấu đã xem' %></button></form>
+        <form method="POST" action="/admin/ung-vien/<%= a.id %>/delete" style="margin:0" onsubmit="return confirm('Xoá hồ sơ và file CV này? Không khôi phục được.')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="admin-btn admin-btn-danger" type="submit">Xoá</button></form>
+      </div>
+    </div>
+    <% }); %>
+    <% if (!items.length) { %><p style="color:var(--muted)">Chưa có hồ sơ nào.</p><% } %>
+  </div>
+</div>
+<script src="/assets/admin-search.js" defer></script>
+</body></html>

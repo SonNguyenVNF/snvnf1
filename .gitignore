@@ -6,3 +6,4 @@ data/*.json
 serve.ps1
 assets/uploads/
 data/sessions/
+data/cv/

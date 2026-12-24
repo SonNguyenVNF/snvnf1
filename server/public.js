@@ -2,6 +2,7 @@
 const crypto = require('crypto');
 const { readJSON, writeJSON } = require('./data-store');
 const sd = require('./site-data');
+const applications = require('./applications');
 
 const DEFAULT_HEADINGS = {
   'lich-su': { label: 'Lịch sử', heading: 'LỊCH SỬ HÌNH THÀNH' },
@@ -246,8 +247,10 @@ module.exports = function registerPublic(app, deps) {
     const all = sd.getJobs().items.filter((i) => i.published);
     const item = all.find((i) => i.slug === req.params.slug);
     if (!item) return res.status(404).type('text/plain; charset=utf-8').send('404 Not Found');
-    res.render('tuyen-dung-chi-tiet', { root: '../', ...commonLocals(), item, recruit: sd.getRecruit(), ...jobFilters(all) });
+    res.render('tuyen-dung-chi-tiet', { root: '../', ...commonLocals(), item, recruit: sd.getRecruit(), applyStatus: String(req.query.cv || ''), ...jobFilters(all) });
   });
+
+  applications.register(app, (slug) => sd.getJobs().items.find((i) => i.slug === slug && i.published));
 
   // ----- about (all "Về Synetic" sections on one page) -----
   app.get('/ve-chung-toi.html', (req, res) => {

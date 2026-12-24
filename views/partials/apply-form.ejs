@@ -1,0 +1,40 @@
+<section class="apply" id="ung-tuyen">
+  <h2><%= t('apply.title') %></h2>
+  <p class="apply-intro"><%= t('apply.intro') %></p>
+  <% var MSG = { ok: 'apply.ok', err: 'apply.err', type: 'apply.type', size: 'apply.size', limit: 'apply.limit', fail: 'apply.fail' }; %>
+  <% if (MSG[applyStatus]) { %><p class="apply-msg<%= applyStatus === 'ok' ? ' ok' : '' %>" role="status"><%= t(MSG[applyStatus]) %></p><% } %>
+  <form class="apply-form" method="post" action="<%= root %>ung-tuyen/<%= item.slug %>" enctype="multipart/form-data"
+        data-size="<%= t('apply.size') %>" data-type="<%= t('apply.type') %>" data-sending="<%= t('apply.sending') %>">
+    <input type="text" name="name" maxlength="120" required placeholder="<%= t('apply.ph.name') %>" aria-label="<%= t('apply.ph.name') %>" autocomplete="name">
+    <input type="tel" name="phone" maxlength="40" required placeholder="<%= t('apply.ph.phone') %>" aria-label="<%= t('apply.ph.phone') %>" autocomplete="tel">
+    <input type="email" name="email" maxlength="120" required class="full" placeholder="<%= t('apply.ph.email') %>" aria-label="<%= t('apply.ph.email') %>" autocomplete="email">
+    <textarea name="message" maxlength="2000" class="full" placeholder="<%= t('apply.ph.message') %>" aria-label="<%= t('apply.ph.message') %>"></textarea>
+    <div class="full apply-file">
+      <label for="apply-cv"><%= t('apply.file') %></label>
+      <input id="apply-cv" type="file" name="cv" required accept=".pdf,.doc,.docx">
+      <small><%= t('apply.hint') %></small>
+    </div>
+    <label class="full apply-ok"><input type="checkbox" name="consent" value="1" required> <span><%= t('apply.consent') %></span></label>
+    <input type="text" name="company_site" tabindex="-1" autocomplete="off" class="apply-hp" aria-hidden="true">
+    <div class="full"><button class="btn btn-green btn-lg" type="submit"><%= t('btn.submitcv') %></button></div>
+  </form>
+  <script>
+  (function () {
+    var form = document.querySelector('.apply-form');
+    var file = form.querySelector('input[type=file]');
+    var button = form.querySelector('button[type=submit]');
+    var label = button.textContent;
+    // tell the candidate right away, before a large file is uploaded for nothing
+    file.addEventListener('change', function () {
+      var f = file.files[0];
+      var problem = '';
+      if (f && !/\.(pdf|docx?)$/i.test(f.name)) problem = form.dataset.type;
+      else if (f && f.size > 5 * 1024 * 1024) problem = form.dataset.size;
+      file.setCustomValidity(problem);
+      if (problem) file.reportValidity();
+    });
+    form.addEventListener('submit', function () { button.disabled = true; button.textContent = form.dataset.sending; });
+    window.addEventListener('pageshow', function () { button.disabled = false; button.textContent = label; });
+  })();
+  </script>
+</section>
